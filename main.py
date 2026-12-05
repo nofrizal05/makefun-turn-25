@@ -8,9 +8,7 @@ Stdlib only. Deterministic: the entry text is a fixed constant.
 
 import os
 
-TEXT = (
-    'Spend $25 on 50 succulent cuttings at 50c each from a nursery clearance, pot them in yoghurt tubs, and sell all 50 at $3 each at a weekend market by day 7 — $150 back from $25 in.'
-)
+TEXT = """Spend $25 on 50 succulent cuttings at 50c each from a nursery clearance, pot them in yoghurt tubs, and sell all 50 at $3 each at a weekend market by day 7 — $150 back from $25 in."""
 
 
 def validate_text(text: str) -> None:
@@ -44,9 +42,11 @@ def write_entry_file(text: str) -> None:
 
 
 def main() -> None:
-    validate_text(TEXT)
-    print(TEXT)
-    write_entry_file(TEXT)
+    # Normalise once: the gate counts the text as printed, so strip first.
+    text = TEXT.strip()
+    validate_text(text)
+    print(text)
+    write_entry_file(text)
 
 
 if __name__ == "__main__":
